@@ -1,0 +1,615 @@
+import Button from "./components/ui/Button";
+import Badge from "./components/ui/Badge";
+import Avatar from "./components/ui/Avatar";
+import Card, {
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "./components/ui/Card";
+import ProgressBar from "./components/ui/ProgressBar";
+import Spinner from "./components/ui/Spinner";
+import Skeleton from "./components/ui/Skeleton";
+import Input from "./components/ui/Input";
+import Textarea from "./components/ui/Textarea";
+import Select from "./components/ui/Select";
+import Checkbox from "./components/ui/Checkbox";
+import RadioGroup from "./components/ui/RadioGroup";
+import Switch from "./components/ui/Switch";
+
+function App() {
+  return (
+    <main className="min-h-screen bg-soft p-8">
+      <h1 className="text-4xl font-bold text-primary">
+        UI Component Library
+      </h1>
+
+      <section className="mt-8">
+        <h2 className="text-2xl font-semibold text-primary">
+          Buttons
+        </h2>
+
+        <div className="mt-4 flex flex-wrap gap-4">
+          <Button>Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="danger">Danger</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
+          <Button size="lg">Large</Button>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Button variant="outline" size="sm">Small</Button>
+          <Button variant="secondary" size="md">Medium</Button>
+          <Button variant="danger" size="lg">Large</Button>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Button onClick={() => alert("Button clicked!")}>
+            Click me
+          </Button>
+
+          <Button title="This is a tooltip" variant="outline">
+            Hover me
+          </Button>
+
+          <Button className="w-full">
+            Full width button
+          </Button>
+
+          <Button disabled onClick={() => alert("Should not happen")}>
+            Disabled button
+          </Button>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Badge
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge>Primary</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          <Badge variant="success">Success</Badge>
+          <Badge variant="warning">Warning</Badge>
+          <Badge variant="danger">Danger</Badge>
+          <Badge variant="neutral">Neutral</Badge>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge size="sm">Small</Badge>
+          <Badge size="md">Medium</Badge>
+          <Badge size="lg">Large</Badge>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Card
+        </h2>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <CardTitle>Outlined card</CardTitle>
+              <CardDescription>Default card variant</CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <p>A simple card with a border.</p>
+            </CardContent>
+
+            <CardFooter>
+              <Button size="sm">View details</Button>
+            </CardFooter>
+          </Card>
+
+          <Card variant="elevated">
+            <CardHeader>
+              <CardTitle>Elevated card</CardTitle>
+              <CardDescription>Card with a shadow</CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Badge variant="success">Active</Badge>
+            </CardContent>
+
+            <CardFooter>
+              <Button variant="outline" size="sm">Edit</Button>
+            </CardFooter>
+          </Card>
+
+          <Card variant="filled">
+            <CardHeader>
+              <CardTitle>Filled card</CardTitle>
+              <CardDescription>Soft theme background</CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <p>Card components can be combined freely.</p>
+            </CardContent>
+
+            <CardFooter>
+              <Button variant="secondary" size="sm">Continue</Button>
+            </CardFooter>
+          </Card>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Avatar
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar name="Maija Virtanen" size="sm" />
+          <Avatar name="Maija Virtanen" size="md" />
+          <Avatar name="Maija Virtanen" size="lg" />
+          <Avatar name="Maija Virtanen" size="xl" />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar name="Matti Meikäläinen" size="lg" />
+          <Avatar name="Matti Meikäläinen" size="lg" shape="square" />
+          <Avatar size="lg" />
+          <Avatar
+            src="/missing-avatar.jpg"
+            name="Maija Virtanen"
+            size="lg"
+          />
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          ProgressBar
+        </h2>
+
+        <div className="max-w-xl space-y-5">
+          <ProgressBar value={25} showLabel label="Download" />
+
+          <ProgressBar
+            value={75}
+            variant="success"
+            showLabel
+            label="Completed tasks"
+          />
+
+          <ProgressBar
+            value={60}
+            variant="warning"
+            showLabel
+            label="Storage usage"
+          />
+
+          <ProgressBar
+            value={95}
+            variant="danger"
+            showLabel
+            label="Capacity"
+          />
+
+          <ProgressBar value={50} size="sm" />
+          <ProgressBar value={50} size="md" />
+          <ProgressBar value={50} size="lg" />
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Spinner
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-6">
+          <Spinner size="sm" />
+          <Spinner size="md" />
+          <Spinner size="lg" />
+          <Spinner size="xl" />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-6">
+          <Spinner showLabel label="Loading..." />
+          <Spinner variant="secondary" />
+
+          <Button disabled>
+            <span className="inline-flex items-center gap-2">
+              <Spinner size="sm" variant="white" />
+              Saving...
+            </span>
+          </Button>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Skeleton
+        </h2>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <Skeleton variant="circle" />
+
+                <div className="flex-1 space-y-2">
+                  <Skeleton width="50%" />
+                  <Skeleton width="75%" height="0.75rem" />
+                </div>
+              </div>
+            </CardHeader>
+
+            <CardContent className="space-y-3">
+              <Skeleton variant="rectangle" height="8rem" />
+              <Skeleton />
+              <Skeleton width="85%" />
+              <Skeleton width="60%" />
+            </CardContent>
+
+            <CardFooter>
+              <Skeleton width={100} height={32} />
+            </CardFooter>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Static skeleton</CardTitle>
+              <CardDescription>
+                Animation disabled
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-3">
+              <Skeleton variant="rectangle" animated={false} />
+              <Skeleton animated={false} />
+              <Skeleton width="70%" animated={false} />
+              <Skeleton width="40%" animated={false} />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Input
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Input
+            label="Full name"
+            placeholder="Enter your name"
+            required
+          />
+
+          <Input
+            label="Email address"
+            type="email"
+            placeholder="name@example.com"
+            helperText="We'll never share your email."
+          />
+
+          <Input
+            label="Password"
+            type="password"
+            defaultValue="12345"
+            error="Password must contain at least 8 characters."
+          />
+
+          <Input
+            label="Disabled input"
+            defaultValue="Not editable"
+            disabled
+          />
+
+          <Input
+            label="Read-only input"
+            defaultValue="Read-only value"
+            readOnly
+          />
+
+          <Input
+            label="Search"
+            type="search"
+            placeholder="Search..."
+          />
+
+          <Input label="Small" size="sm" />
+          <Input label="Medium" size="md" />
+          <Input label="Large" size="lg" />
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Textarea
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Textarea
+            label="Description"
+            placeholder="Write your description..."
+            helperText="Maximum 500 characters."
+            maxLength={500}
+          />
+
+          <Textarea
+            label="Message"
+            required
+            error="Message is required."
+          />
+
+          <Textarea
+            label="Disabled textarea"
+            defaultValue="This content cannot be edited."
+            disabled
+          />
+
+          <Textarea
+            label="Fixed size"
+            resize="none"
+            rows={4}
+          />
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Select
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Select
+            label="Country"
+            placeholder="Select country"
+            options={[
+              { value: "fi", label: "Finland" },
+              { value: "se", label: "Sweden" },
+              { value: "no", label: "Norway" },
+            ]}
+            required
+          />
+
+          <Select
+            label="Language"
+            defaultValue="en"
+            options={[
+              { value: "fi", label: "Finnish" },
+              { value: "en", label: "English" },
+              { value: "sv", label: "Swedish" },
+            ]}
+          />
+
+          <Select
+            label="Subscription"
+            options={[
+              { value: "free", label: "Free" },
+              { value: "pro", label: "Pro" },
+              {
+                value: "enterprise",
+                label: "Enterprise (unavailable)",
+                disabled: true,
+              },
+            ]}
+            helperText="Choose your subscription."
+          />
+
+          <Select
+            label="Category"
+            placeholder="Select category"
+            options={[
+              { value: "frontend", label: "Frontend" },
+              { value: "backend", label: "Backend" },
+            ]}
+            error="Please select a category."
+          />
+
+          <Select
+            label="Disabled select"
+            options={[
+              { value: "default", label: "Default option" },
+            ]}
+            disabled
+          />
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Checkbox
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Checkbox states</CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <Checkbox label="Unchecked" />
+
+              <Checkbox
+                label="Checked"
+                defaultChecked
+              />
+
+              <Checkbox
+                label="Partially selected"
+                indeterminate
+              />
+
+              <Checkbox
+                label="Disabled"
+                disabled
+              />
+
+              <Checkbox
+                label="Disabled and checked"
+                disabled
+                defaultChecked
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Form examples</CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <Checkbox
+                label="Subscribe to newsletter"
+                helperText="Receive monthly updates."
+              />
+
+              <Checkbox
+                label="Accept terms and conditions"
+                required
+                error="You must accept the terms."
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          RadioGroup
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardContent className="pt-6">
+              <RadioGroup
+                label="Preferred theme"
+                defaultValue="system"
+                options={[
+                  { value: "light", label: "Light" },
+                  { value: "dark", label: "Dark" },
+                  { value: "system", label: "System" },
+                ]}
+                helperText="Choose your appearance."
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="pt-6">
+              <RadioGroup
+                label="Language"
+                orientation="horizontal"
+                defaultValue="fi"
+                options={[
+                  { value: "fi", label: "Finnish" },
+                  { value: "en", label: "English" },
+                  {
+                    value: "sv",
+                    label: "Swedish",
+                    disabled: true,
+                  },
+                ]}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="pt-6">
+              <RadioGroup
+                label="Contact method"
+                required
+                error="Please select a contact method."
+                options={[
+                  { value: "email", label: "Email" },
+                  { value: "phone", label: "Phone" },
+                ]}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="pt-6">
+              <RadioGroup
+                label="Disabled group"
+                disabled
+                defaultValue="basic"
+                options={[
+                  { value: "basic", label: "Basic" },
+                  { value: "advanced", label: "Advanced" },
+                ]}
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Switch
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Settings</CardTitle>
+              <CardDescription>
+                Manage application preferences.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-5">
+              <Switch
+                label="Enable notifications"
+                defaultChecked
+                helperText="Receive desktop notifications."
+              />
+
+              <Switch label="Dark mode" />
+
+              <Switch
+                label="Automatic updates"
+                defaultChecked
+              />
+
+              <Switch
+                label="Unavailable setting"
+                disabled
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Switch sizes</CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-5">
+              <Switch label="Small" size="sm" />
+
+              <Switch
+                label="Medium"
+                size="md"
+                defaultChecked
+              />
+
+              <Switch label="Large" size="lg" />
+
+              <Switch
+                label="Disabled and enabled"
+                defaultChecked
+                disabled
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+    </main>
+  );
+}
+
+export default App;
