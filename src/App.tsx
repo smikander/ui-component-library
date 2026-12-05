@@ -23,6 +23,10 @@ import Toast from "./components/ui/Toast";
 import Tooltip from "./components/ui/Tooltip";
 import Tabs from "./components/ui/Tabs";
 import Accordion from "./components/ui/Accordion";
+import Modal from "./components/ui/Modal";
+import DropdownMenu from "./components/ui/DropdownMenu";
+import DataTable from "./components/ui/DataTable";
+import type { DataTableColumn } from "./components/ui/DataTable";
 
 const tabItems = [
   {
@@ -86,9 +90,124 @@ const accordionItems = [
   },
 ];
 
+
+interface DemoUser {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  active: boolean;
+}
+
+const demoUsers: DemoUser[] = [
+  {
+    id: 1,
+    name: "Emma Wilson",
+    email: "emma@example.com",
+    role: "Developer",
+    active: true,
+  },
+  {
+    id: 2,
+    name: "James Miller",
+    email: "james@example.com",
+    role: "Designer",
+    active: true,
+  },
+  {
+    id: 3,
+    name: "Olivia Brown",
+    email: "olivia@example.com",
+    role: "Tester",
+    active: false,
+  },
+  {
+    id: 4,
+    name: "Noah Davis",
+    email: "noah@example.com",
+    role: "Developer",
+    active: true,
+  },
+  {
+    id: 5,
+    name: "Sofia Taylor",
+    email: "sofia@example.com",
+    role: "Manager",
+    active: true,
+  },
+  {
+    id: 6,
+    name: "Lucas Smith",
+    email: "lucas@example.com",
+    role: "Tester",
+    active: false,
+  },
+  {
+    id: 7,
+    name: "Isabella Clark",
+    email: "isabella@example.com",
+    role: "Developer",
+    active: true,
+  },
+  {
+    id: 8,
+    name: "Ethan Lewis",
+    email: "ethan@example.com",
+    role: "Designer",
+    active: true,
+  },
+];
+
+const userColumns: DataTableColumn<DemoUser>[] = [
+  {
+    id: "name",
+    header: "Name",
+    accessor: (user) => user.name,
+    sortable: true,
+    render: (user) => (
+      <div className="flex items-center gap-3">
+        <Avatar name={user.name} size="sm" />
+        <span className="font-medium">
+          {user.name}
+        </span>
+      </div>
+    ),
+  },
+  {
+    id: "email",
+    header: "Email",
+    accessor: (user) => user.email,
+    sortable: true,
+  },
+  {
+    id: "role",
+    header: "Role",
+    accessor: (user) => user.role,
+    sortable: true,
+  },
+  {
+    id: "status",
+    header: "Status",
+    accessor: (user) =>
+      user.active ? "Active" : "Inactive",
+    sortable: true,
+    render: (user) => (
+      <Badge
+        variant={user.active ? "success" : "neutral"}
+      >
+        {user.active ? "Active" : "Inactive"}
+      </Badge>
+    ),
+  },
+];
+
+
 function App() {
   const [toastId, setToastId] = useState(0);
   const [showToast, setShowToast] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [selectedAction, setSelectedAction] = useState("");
 
   function handleShowToast() {
     setToastId((previous) => previous + 1);
@@ -1036,6 +1155,241 @@ function App() {
                   },
                 ]}
                 collapsible={false}
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Modal
+        </h2>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Modal dialogs</CardTitle>
+            <CardDescription>
+              Accessible dialogs with focus management.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className="flex flex-wrap gap-3">
+            <Button onClick={() => setModalOpen(true)}>
+              Edit profile
+            </Button>
+
+            <Button
+              variant="danger"
+              onClick={() => setDeleteModalOpen(true)}
+            >
+              Delete item
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Modal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          title="Edit profile"
+          description="Update your personal information."
+          footer={
+            <>
+              <Button
+                variant="outline"
+                onClick={() => setModalOpen(false)}
+              >
+                Cancel
+              </Button>
+
+              <Button
+                onClick={() => {
+                  setModalOpen(false);
+                  handleShowToast();
+                }}
+              >
+                Save changes
+              </Button>
+            </>
+          }
+        >
+          <div className="space-y-4">
+            <Input
+              label="Full name"
+              defaultValue="Emma Wilson"
+            />
+
+            <Input
+              label="Email"
+              type="email"
+              defaultValue="emma@example.com"
+            />
+
+            <Textarea
+              label="Biography"
+              placeholder="Tell us about yourself..."
+            />
+          </div>
+        </Modal>
+
+        <Modal
+          open={deleteModalOpen}
+          onClose={() => setDeleteModalOpen(false)}
+          title="Delete item?"
+          description="This action cannot be undone."
+          size="sm"
+          closeOnBackdrop={false}
+          footer={
+            <>
+              <Button
+                variant="outline"
+                onClick={() => setDeleteModalOpen(false)}
+              >
+                Cancel
+              </Button>
+
+              <Button
+                variant="danger"
+                onClick={() => setDeleteModalOpen(false)}
+              >
+                Delete
+              </Button>
+            </>
+          }
+        >
+          <Alert variant="warning">
+            Are you sure you want to permanently delete
+            this item?
+          </Alert>
+        </Modal>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          DropdownMenu
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Action menu</CardTitle>
+              <CardDescription>
+                Select an action from the menu.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <DropdownMenu
+                align="left"
+                onSelect={setSelectedAction}
+                items={[
+                  { value: "edit", label: "Edit" },
+                  { value: "duplicate", label: "Duplicate" },
+                  { value: "download", label: "Download" },
+                  {
+                    value: "archive",
+                    label: "Archive",
+                    disabled: true,
+                  },
+                  {
+                    value: "delete",
+                    label: "Delete",
+                    variant: "danger",
+                    separatorBefore: true,
+                  },
+                ]}
+              />
+
+              {selectedAction && (
+                <Alert variant="info">
+                  Selected action: {selectedAction}
+                </Alert>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Menu states</CardTitle>
+            </CardHeader>
+
+            <CardContent className="flex flex-wrap justify-between gap-4">
+              <DropdownMenu
+                label="Options"
+                align="left"
+                items={[
+                  { value: "profile", label: "Profile" },
+                  { value: "settings", label: "Settings" },
+                ]}
+              />
+
+              <DropdownMenu
+                label="Disabled"
+                items={[]}
+                disabled
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          DataTable
+        </h2>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>User management</CardTitle>
+            <CardDescription>
+              Search, sort and browse user data.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <DataTable
+              caption="User management"
+              columns={userColumns}
+              data={demoUsers}
+              getRowId={(user) => user.id}
+              searchable
+              paginated
+              striped
+              pageSize={5}
+              pageSizeOptions={[3, 5, 10]}
+            />
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Empty state</CardTitle>
+            </CardHeader>
+
+            <CardContent>
+              <DataTable
+                caption="Empty users table"
+                columns={userColumns}
+                data={[]}
+                getRowId={(user) => user.id}
+                emptyMessage="No users available."
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Loading state</CardTitle>
+            </CardHeader>
+
+            <CardContent>
+              <DataTable
+                caption="Loading users table"
+                columns={userColumns}
+                data={[]}
+                getRowId={(user) => user.id}
+                loading
               />
             </CardContent>
           </Card>
