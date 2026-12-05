@@ -8,6 +8,10 @@ This project was created to explore modern frontend development, strengthen my T
 
 ![Component Library](docs/overview.png)
 
+## Live Demo
+
+[Explore the UI Component Library](https://smikander.github.io/ui-component-library/)
+
 ## Features
 
 - 21 reusable React components

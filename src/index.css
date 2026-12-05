@@ -294,3 +294,8 @@ body {
 .gallery-controls button:hover {
     background-color: #ffffff15;
 }
+
+[data-mode="dark"] .gallery-technologies span {
+  background-color: var(--color-soft);
+  color: var(--color-primary);
+}
