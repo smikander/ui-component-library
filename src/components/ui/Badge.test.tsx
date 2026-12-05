@@ -37,7 +37,7 @@ describe("Badge", () => {
 
     it.each([
         { variant: "primary", classes: ["bg-primary", "text-white"] },
-        { variant: "secondary", classes: ["bg-soft", "text-primary"] },
+        { variant: "secondary", classes: ["bg-primary/15", "text-primary"] },
         { variant: "success", classes: ["bg-green-100", "text-green-800"] },
         { variant: "warning", classes: ["bg-amber-100", "text-amber-800"] },
         { variant: "danger", classes: ["bg-red-100", "text-red-800"] },

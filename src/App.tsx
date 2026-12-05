@@ -21,6 +21,70 @@ import Switch from "./components/ui/Switch";
 import Alert from "./components/ui/Alert";
 import Toast from "./components/ui/Toast";
 import Tooltip from "./components/ui/Tooltip";
+import Tabs from "./components/ui/Tabs";
+import Accordion from "./components/ui/Accordion";
+
+const tabItems = [
+  {
+    value: "overview",
+    label: "Overview",
+    content: (
+      <div className="space-y-2">
+        <h4 className="font-semibold text-primary">
+          Account overview
+        </h4>
+        <p className="text-sm text-ink">
+          View your account information and
+          recent updates.
+        </p>
+        <Badge variant="success">Active</Badge>
+      </div>
+    ),
+  },
+  {
+    value: "settings",
+    label: "Settings",
+    content: (
+      <div className="space-y-4">
+        <Switch
+          label="Enable notifications"
+          defaultChecked
+        />
+        <Switch label="Automatic updates" />
+      </div>
+    ),
+  },
+  {
+    value: "activity",
+    label: "Activity",
+    content: (
+      <Alert variant="info">
+        No recent activity.
+      </Alert>
+    ),
+  },
+];
+
+const accordionItems = [
+  {
+    value: "general",
+    title: "What is a component library?",
+    content:
+      "A collection of reusable UI components for building consistent user interfaces.",
+  },
+  {
+    value: "technology",
+    title: "Which technologies are used?",
+    content:
+      "React, TypeScript, Tailwind CSS, Vite and Vitest.",
+  },
+  {
+    value: "accessibility",
+    title: "Are components accessible?",
+    content:
+      "Components use semantic HTML, keyboard navigation and appropriate ARIA attributes.",
+  },
+];
 
 function App() {
   const [toastId, setToastId] = useState(0);
@@ -818,6 +882,164 @@ function App() {
             </Tooltip>
           </CardContent>
         </Card>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Tabs
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Underline tabs</CardTitle>
+              <CardDescription>
+                Default horizontal navigation.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Tabs
+                items={tabItems}
+                label="Account overview"
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Pill tabs</CardTitle>
+              <CardDescription>
+                Alternative visual style.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Tabs
+                items={tabItems}
+                variant="pills"
+                defaultValue="settings"
+                label="Account settings"
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Vertical tabs</CardTitle>
+            </CardHeader>
+
+            <CardContent>
+              <Tabs
+                items={tabItems}
+                orientation="vertical"
+                label="Vertical navigation"
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Disabled tabs</CardTitle>
+            </CardHeader>
+
+            <CardContent>
+              <Tabs
+                label="Available features"
+                items={[
+                  ...tabItems,
+                  {
+                    value: "advanced",
+                    label: "Advanced",
+                    content: "Advanced settings",
+                    disabled: true,
+                  },
+                ]}
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Accordion
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Single mode</CardTitle>
+              <CardDescription>
+                One section can be open at a time.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Accordion
+                items={accordionItems}
+                defaultValue={["general"]}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Multiple mode</CardTitle>
+              <CardDescription>
+                Multiple sections can remain open.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Accordion
+                items={accordionItems}
+                mode="multiple"
+                defaultValue={[
+                  "general",
+                  "technology",
+                ]}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Separated variant</CardTitle>
+            </CardHeader>
+
+            <CardContent>
+              <Accordion
+                items={accordionItems}
+                variant="separated"
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Non-collapsible</CardTitle>
+              <CardDescription>
+                At least one section remains open.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Accordion
+                items={[
+                  ...accordionItems,
+                  {
+                    value: "disabled",
+                    title: "Unavailable section",
+                    content: "Unavailable content",
+                    disabled: true,
+                  },
+                ]}
+                collapsible={false}
+              />
+            </CardContent>
+          </Card>
+        </div>
       </section>
 
     </main>
