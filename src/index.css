@@ -1,10 +1,296 @@
 @import "tailwindcss";
 
 @theme {
-    --color-primary: #392B50;
-    --color-secondary: #55436D;
-    --color-muted: #77618D;
-    --color-soft: #EAE3F1;
-    --color-accent: #C09C60;
-    --color-ink: #292532;
+  --color-primary: #392b50;
+  --color-secondary: #55436d;
+  --color-muted: #77618d;
+  --color-soft: #eae3f1;
+  --color-accent: #c09c60;
+  --color-ink: #292532;
+}
+
+:root {
+  --gallery-bg: #f8f6fa;
+  --gallery-surface: #fff;
+  --gallery-header: #392b50;
+  --gallery-border: #ded8e5;
+  color-scheme: light;
+}
+:root[data-theme="petrol"] {
+  --color-primary: #0f6b6e;
+  --color-secondary: #15595b;
+  --color-muted: #498f8e;
+  --color-soft: #e6f4f3;
+  --color-ink: #243536;
+  --gallery-bg: #f3f9f8;
+  --gallery-header: #0f5557;
+  --gallery-border: #cddfdd;
+}
+:root[data-theme="green"] {
+  --color-primary: #345b45;
+  --color-secondary: #426c53;
+  --color-muted: #668a72;
+  --color-soft: #e8f1eb;
+  --color-accent: #a9ccb4;
+  --color-ink: #26372d;
+  --gallery-bg: #f5f9f5;
+  --gallery-header: #345b45;
+  --gallery-border: #d2e0d5;
+}
+/* Dark documentation shell; component previews retain their light surface for contrast. */
+:root[data-mode="dark"] {
+  --gallery-bg: #19171e;
+  --gallery-surface: #24212b;
+  --gallery-border: #48434e;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+.gallery-shell {
+  min-height: 100vh;
+  background: var(--gallery-bg);
+  color: var(--color-ink);
+}
+[data-mode="dark"] .gallery-shell {
+  color: #eeeaf2;
+}
+.gallery-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--gallery-header);
+  color: white;
+}
+.gallery-brand {
+  font-weight: 750;
+  font-size: 1.15rem;
+}
+.gallery-brand span {
+  font-weight: 500;
+}
+.gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.gallery-controls button,
+.gallery-controls select {
+  border: 1px solid #ffffff70;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  color: white;
+  background: var(--gallery-header);
+  font-size: 0.875rem;
+}
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: calc(100vh - 70px);
+}
+.gallery-sidebar {
+  background: var(--gallery-surface);
+  border-right: 1px solid var(--gallery-border);
+  padding: 1rem;
+}
+.gallery-sidebar nav {
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100vh - 7rem);
+  overflow: auto;
+}
+.gallery-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 1.2rem 0.65rem 0.4rem;
+}
+.gallery-link {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+}
+.gallery-link:hover,
+.gallery-link[aria-current="page"] {
+  background: var(--color-soft);
+  color: var(--color-primary);
+}
+.gallery-link[aria-current="page"] {
+  font-weight: 700;
+}
+.gallery-main {
+  min-width: 0;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  align-self: start;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+}
+.gallery-main h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 750;
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+}
+.gallery-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.gallery-intro {
+  max-width: 44rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.gallery-preview {
+  background: var(--color-soft);
+  color: var(--color-ink);
+  color-scheme: light;
+  border: 1px solid var(--gallery-border);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+}
+.gallery-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.gallery-overview h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.gallery-stats,
+.gallery-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+.gallery-stats > div,
+.gallery-groups > section {
+  background: var(--gallery-surface);
+  border: 1px solid var(--gallery-border);
+  border-radius: 0.8rem;
+  padding: 1.25rem;
+}
+.gallery-stats strong {
+  display: block;
+  font-size: 2rem;
+}
+.gallery-stats span {
+  font-size: 0.9rem;
+}
+.gallery-groups h3 {
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.gallery-groups a {
+  background: var(--color-soft);
+  color: var(--color-primary);
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+.gallery-code {
+  margin-top: 1.5rem;
+  border: 1px solid var(--gallery-border);
+  border-radius: 0.8rem;
+  background: var(--gallery-surface);
+  padding: 1rem;
+}
+.gallery-code summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.gallery-code button {
+  padding: 0.5rem;
+  border: 1px solid var(--gallery-border);
+  border-radius: 0.4rem;
+}
+.gallery-code pre {
+  overflow: auto;
+  max-height: 30rem;
+  padding: 1rem;
+  background: #25212d;
+  color: #f5efff;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+}
+.gallery-menu {
+  display: none;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  background: white;
+  color: #292532;
+  padding: 0.75rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.gallery-shell :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .gallery-layout {
+    display: block;
+  }
+  .gallery-menu {
+    display: inline-block;
+  }
+  .gallery-sidebar {
+    display: none;
+    border-right: 0;
+  }
+  .gallery-sidebar.is-open {
+    display: block;
+  }
+  .gallery-sidebar nav {
+    position: static;
+    max-height: 50vh;
+  }
+  .gallery-main {
+    padding: 1.25rem;
+  }
+  .gallery-header {
+    padding: 0.8rem 1rem;
+  }
+}
+
+[data-mode="dark"] dialog {
+  color-scheme: light;
+}
+
+.gallery-controls select {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.gallery-controls select option {
+    background-color: var(--gallery-header);
+    color: #fff;
+}
+
+.gallery-controls button {
+    cursor: pointer;
+}
+
+.gallery-controls button:hover {
+    background-color: #ffffff15;
 }
