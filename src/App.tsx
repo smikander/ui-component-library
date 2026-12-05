@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "./components/ui/Button";
 import Badge from "./components/ui/Badge";
 import Avatar from "./components/ui/Avatar";
@@ -17,8 +18,23 @@ import Select from "./components/ui/Select";
 import Checkbox from "./components/ui/Checkbox";
 import RadioGroup from "./components/ui/RadioGroup";
 import Switch from "./components/ui/Switch";
+import Alert from "./components/ui/Alert";
+import Toast from "./components/ui/Toast";
+import Tooltip from "./components/ui/Tooltip";
 
 function App() {
+  const [toastId, setToastId] = useState(0);
+  const [showToast, setShowToast] = useState(false);
+
+  function handleShowToast() {
+    setToastId((previous) => previous + 1);
+    setShowToast(true);
+  }
+
+  function handleDismissToast() {
+    setShowToast(false);
+  }
+
   return (
     <main className="min-h-screen bg-soft p-8">
       <h1 className="text-4xl font-bold text-primary">
@@ -606,6 +622,202 @@ function App() {
             </CardContent>
           </Card>
         </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Alert
+        </h2>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <Alert variant="info" title="Information">
+            A new version is available.
+          </Alert>
+
+          <Alert variant="success" title="Success">
+            Your changes have been saved.
+          </Alert>
+
+          <Alert variant="warning" title="Warning">
+            Your session will expire soon.
+          </Alert>
+
+          <Alert variant="error" title="Error">
+            Unable to save your changes.
+          </Alert>
+
+          <Alert
+            variant="info"
+            title="Dismissible alert"
+            dismissible
+          >
+            You can close this notification.
+          </Alert>
+
+          <Alert variant="success" showIcon={false}>
+            An alert without an icon.
+          </Alert>
+        </div>
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Toast
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Toast variants</CardTitle>
+              <CardDescription>
+                Persistent notification examples.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <Toast
+                variant="info"
+                title="Information"
+                duration={0}
+              >
+                A new version is available.
+              </Toast>
+
+              <Toast
+                variant="success"
+                title="Changes saved"
+                duration={0}
+              >
+                Your profile has been updated.
+              </Toast>
+
+              <Toast
+                variant="warning"
+                title="Warning"
+                duration={0}
+              >
+                Your session will expire soon.
+              </Toast>
+
+              <Toast
+                variant="error"
+                title="Error"
+                duration={0}
+              >
+                Something went wrong.
+              </Toast>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Interactive notification</CardTitle>
+              <CardDescription>
+                Automatically disappears after five seconds.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <Button onClick={handleShowToast}>
+                Show notification
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        {showToast && (
+          <div
+            className="
+                fixed bottom-6 right-6 z-50
+                w-[calc(100%-3rem)] max-w-sm
+            "
+          >
+            <Toast
+              key={toastId}
+              variant="success"
+              title="Changes saved"
+              duration={5000}
+              onDismiss={handleDismissToast}
+            >
+              Your changes have been saved successfully.
+            </Toast>
+          </div>
+        )}
+      </section>
+
+      <section className="mt-8 space-y-4">
+        <h2 className="text-2xl font-semibold text-primary">
+          Tooltip
+        </h2>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Tooltip placements</CardTitle>
+            <CardDescription>
+              Hover or focus the buttons to display tooltips.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <div className="flex flex-wrap justify-center gap-8 py-16">
+              <Tooltip content="Tooltip above">
+                <Button variant="outline">Top</Button>
+              </Tooltip>
+
+              <Tooltip
+                content="Tooltip below"
+                placement="bottom"
+              >
+                <Button variant="outline">Bottom</Button>
+              </Tooltip>
+
+              <Tooltip
+                content="Tooltip on the left"
+                placement="left"
+              >
+                <Button variant="outline">Left</Button>
+              </Tooltip>
+
+              <Tooltip
+                content="Tooltip on the right"
+                placement="right"
+              >
+                <Button variant="outline">Right</Button>
+              </Tooltip>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Tooltip behaviour</CardTitle>
+          </CardHeader>
+
+          <CardContent className="flex flex-wrap gap-6 py-8">
+            <Tooltip content="No delay" delay={0}>
+              <Button>Immediate</Button>
+            </Tooltip>
+
+            <Tooltip
+              content="One second delay"
+              delay={1000}
+            >
+              <Button>Delayed</Button>
+            </Tooltip>
+
+            <Tooltip content="Not displayed" disabled>
+              <Button variant="secondary">
+                Disabled tooltip
+              </Button>
+            </Tooltip>
+
+            <Tooltip content="Press Escape to dismiss">
+              <Button variant="ghost">
+                Keyboard support
+              </Button>
+            </Tooltip>
+          </CardContent>
+        </Card>
       </section>
 
     </main>
